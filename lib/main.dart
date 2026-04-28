@@ -19,6 +19,7 @@ Future<void> main() async {
   configureDependencies();
   runApp(const MyApp());
   print(' App started successfully');
+  print(' App started successfully');
 }
 
 class MyApp extends StatelessWidget {
