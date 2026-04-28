@@ -18,8 +18,6 @@ Future<void> main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   configureDependencies();
   runApp(const MyApp());
-  print(' App started successfully');
-  print(' App started successfully');
 }
 
 class MyApp extends StatelessWidget {
