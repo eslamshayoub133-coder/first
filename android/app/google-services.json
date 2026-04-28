@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "861183774240",
+    "firebase_url": "https://flutter-12a3e-default-rtdb.firebaseio.com",
+    "project_id": "flutter-12a3e",
+    "storage_bucket": "flutter-12a3e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:861183774240:android:d357bf70ed004956483645",
+        "android_client_info": {
+          "package_name": "com.example.weather_stage_2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkPVN1amhTEduudxiXfA16VlQ9kI3uPTc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
