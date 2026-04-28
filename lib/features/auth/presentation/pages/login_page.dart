@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:weather_stage_2_test/features/theme/presentation/theme_cubit.dart';
+import 'package:weather_stage_2_test/features/theme/presentation/widgets/theme_picker_sheet.dart';
 import '../cubit/auth_cubit.dart';
 import '../cubit/auth_state.dart';
 import '../widgets/login_form.dart';
@@ -17,10 +18,8 @@ class LoginPage extends StatelessWidget {
         centerTitle: true,
         actions: [
           IconButton(
-            onPressed: () {
-              context.read<ThemeCubit>().toggleTheme();
-            },
-            icon: const Icon(Icons.brightness_6),
+            onPressed: () => showThemePickerSheet(context),
+            icon: const Icon(Icons.palette_outlined),
           ),
         ],
       ),
@@ -41,8 +40,8 @@ class LoginPage extends StatelessWidget {
             },
           );
         },
-        child: const Padding(
-          padding: EdgeInsets.all(16),
+        child: Padding(
+          padding: EdgeInsets.all(16.w),
           child: Center(child: SingleChildScrollView(child: LoginForm())),
         ),
       ),

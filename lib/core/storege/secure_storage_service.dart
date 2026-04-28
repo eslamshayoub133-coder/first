@@ -49,4 +49,12 @@ class SecureStorageService {
   Future<String?> getThemeMode() async {
     return await _storage.read(key: 'theme_mode');
   }
+
+  Future<void> saveThemePalette(String palette) async {
+    await _storage.write(key: 'theme_palette', value: palette);
+  }
+
+  Future<String?> getThemePalette() async {
+    return await _storage.read(key: 'theme_palette');
+  }
 }

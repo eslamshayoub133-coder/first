@@ -3,6 +3,25 @@ import 'package:injectable/injectable.dart';
 import 'package:weather_stage_2_test/features/weather/domain/repository/weather_repository.dart';
 import 'weather_state.dart';
 
+class SaveCityResult {
+  final bool isSuccess;
+  final String message;
+
+  const SaveCityResult._({required this.isSuccess, required this.message});
+
+  const SaveCityResult.success(String city)
+    : this._(isSuccess: true, message: '$city saved successfully');
+
+  const SaveCityResult.duplicate(String city)
+    : this._(
+        isSuccess: false,
+        message: '$city is already in your saved cities',
+      );
+
+  const SaveCityResult.error(String message)
+    : this._(isSuccess: false, message: message);
+}
+
 @injectable
 class WeatherCubit extends Cubit<WeatherState> {
   final WeatherRepository weatherRepository;
@@ -54,14 +73,18 @@ class WeatherCubit extends Cubit<WeatherState> {
     }
   }
 
-  Future<void> saveCurrentCity(String city) async {
+  Future<SaveCityResult> saveCurrentCity(String city) async {
     try {
-      await weatherRepository.saveCity(city);
+      final saved = await weatherRepository.saveCity(city);
       await loadSavedCities();
+      return saved
+          ? SaveCityResult.success(city)
+          : SaveCityResult.duplicate(city);
     } catch (e) {
       emit(
         WeatherState.error(e.toString(), savedCities: _currentSavedCities()),
       );
+      return SaveCityResult.error(e.toString());
     }
   }
 

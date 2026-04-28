@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SavedCitiesSection extends StatelessWidget {
   final List<String> savedCities;
@@ -21,17 +22,17 @@ class SavedCitiesSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'Saved Cities',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8.h),
         SizedBox(
-          height: 50,
+          height: 50.h,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: savedCities.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 8),
+            separatorBuilder: (_, index) => SizedBox(width: 8.w),
             itemBuilder: (context, index) {
               final city = savedCities[index];
 
@@ -43,7 +44,7 @@ class SavedCitiesSection extends StatelessWidget {
             },
           ),
         ),
-        const SizedBox(height: 20),
+        SizedBox(height: 20.h),
       ],
     );
   }

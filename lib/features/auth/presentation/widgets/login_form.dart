@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:weather_stage_2_test/app/router.dart';
 import 'package:weather_stage_2_test/features/auth/presentation/widgets/email_field.dart';
@@ -45,15 +46,15 @@ class _LoginFormState extends State<LoginForm> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text(
+              Text(
                 'Welcome',
-                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                style: TextStyle(fontSize: 28.sp, fontWeight: FontWeight.bold),
               ),
-              const SizedBox(height: 24),
+              SizedBox(height: 24.h),
               EmailField(controller: emailController),
-              const SizedBox(height: 16),
+              SizedBox(height: 16.h),
               PasswordField(controller: passwordController),
-              const SizedBox(height: 24),
+              SizedBox(height: 24.h),
               LoginButton(
                 isLoading: isLoading,
                 onPressed: () {
@@ -62,7 +63,7 @@ class _LoginFormState extends State<LoginForm> {
                   }
                 },
               ),
-              const SizedBox(height: 24),
+              SizedBox(height: 24.h),
 
               TextButton(
                 onPressed: () {

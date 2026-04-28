@@ -59,18 +59,17 @@ class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<SessionModel?> getSavedSession() async {
-    final savedToken = await _secureStorageService.getToken();
-    final savedEmail = await _secureStorageService.getEmail();
-
-    if (savedToken != null && savedEmail != null) {
-      return SessionModel(token: savedToken, email: savedEmail);
-    }
-
     final user = _firebaseAuth.currentUser;
 
     if (user == null) return null;
 
-    return SessionModel(token: user.uid, email: user.email ?? '');
+    final savedToken = await _secureStorageService.getToken();
+    final savedEmail = await _secureStorageService.getEmail();
+
+    return SessionModel(
+      token: savedToken ?? user.uid,
+      email: savedEmail ?? user.email ?? '',
+    );
   }
 
   @override

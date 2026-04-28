@@ -35,9 +35,7 @@ class AuthCubit extends Cubit<AuthState> {
         emit(const AuthState.emailNotVerified());
       }
     } catch (e) {
-      if (await _canLoginOffline(e, email)) return;
-
-      emit(AuthState.error(e.toString()));
+      emit(AuthState.error(_mapAuthError(e)));
     }
   }
 
@@ -82,22 +80,20 @@ class AuthCubit extends Cubit<AuthState> {
     return await authRepository.getSavedSession();
   }
 
-  Future<bool> _canLoginOffline(Object error, String email) async {
-    if (error is! FirebaseAuthException ||
-        error.code != 'network-request-failed') {
-      return false;
+  String _mapAuthError(Object error) {
+    if (error is FirebaseAuthException) {
+      switch (error.code) {
+        case 'network-request-failed':
+          return 'Network error. Please check your connection and try again.';
+        case 'invalid-credential':
+          return 'Incorrect email or password.';
+        case 'user-not-found':
+          return 'No account found for this email.';
+        case 'wrong-password':
+          return 'Incorrect email or password.';
+      }
     }
 
-    final savedSession = await authRepository.getSavedSession();
-
-    if (savedSession == null) return false;
-
-    final savedEmail = savedSession.email.trim().toLowerCase();
-    final loginEmail = email.trim().toLowerCase();
-
-    if (savedEmail != loginEmail) return false;
-
-    emit(AuthState.authenticated(savedSession.email));
-    return true;
+    return error.toString();
   }
 }

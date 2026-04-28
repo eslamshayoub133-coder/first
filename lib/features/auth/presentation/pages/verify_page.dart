@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:weather_stage_2_test/app/router.dart';
 
@@ -37,7 +38,7 @@ class VerifyEmailPage extends StatelessWidget {
           );
         },
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(16.w),
           child: Center(
             child: BlocBuilder<AuthCubit, AuthState>(
               builder: (context, state) {
@@ -53,12 +54,12 @@ class VerifyEmailPage extends StatelessWidget {
                       'We sent a verification email to your inbox.',
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12.h),
                     const Text(
                       'Please verify your email, then press the button below.',
                       textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 24),
+                    SizedBox(height: 24.h),
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
@@ -68,11 +69,17 @@ class VerifyEmailPage extends StatelessWidget {
                                 context.read<AuthCubit>().checkEmailVerified();
                               },
                         child: isLoading
-                            ? const CircularProgressIndicator()
+                            ? SizedBox(
+                                width: 20.w,
+                                height: 20.w,
+                                child: const CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
                             : const Text('I Verified My Email'),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12.h),
                     TextButton(
                       onPressed: () {
                         context.read<AuthCubit>().resendVerificationEmail();

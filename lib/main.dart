@@ -42,8 +42,8 @@ class MyApp extends StatelessWidget {
               return MaterialApp.router(
                 debugShowCheckedModeBanner: false,
                 routerConfig: AppRouter.router,
-                theme: AppTheme.lightTheme,
-                darkTheme: AppTheme.darkTheme,
+                theme: AppTheme.lightTheme(state.palette),
+                darkTheme: AppTheme.darkTheme(state.palette),
                 themeMode: state.themeMode,
               );
             },

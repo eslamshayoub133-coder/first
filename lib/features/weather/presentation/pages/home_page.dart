@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:weather_stage_2_test/app/router.dart';
-import 'package:weather_stage_2_test/features/theme/presentation/theme_cubit.dart';
 import 'package:weather_stage_2_test/features/weather/presentation/widgets/city_search_field.dart';
-import 'package:weather_stage_2_test/features/weather/presentation/widgets/hom_appBar.dart';
+import 'package:weather_stage_2_test/features/weather/presentation/widgets/home_app_bar.dart';
 import 'package:weather_stage_2_test/features/weather/presentation/widgets/saved_cities_section.dart';
 import 'package:weather_stage_2_test/features/weather/presentation/widgets/weather_result_section.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
@@ -82,12 +82,9 @@ class _HomePageState extends State<HomePage> {
             context.read<WeatherCubit>().reset();
             context.read<AuthCubit>().logout();
           },
-          onToggleTheme: () {
-            context.read<ThemeCubit>().toggleTheme();
-          },
         ),
         body: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(16.w),
           child: BlocBuilder<WeatherCubit, WeatherState>(
             builder: (context, state) {
               final savedCities = state.when(
@@ -104,7 +101,7 @@ class _HomePageState extends State<HomePage> {
                     controller: cityController,
                     onSearch: () => _searchCity(),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16.h),
 
                   SavedCitiesSection(
                     savedCities: savedCities,
@@ -115,9 +112,9 @@ class _HomePageState extends State<HomePage> {
                   Expanded(
                     child: WeatherResultSection(
                       onSave: (city) async {
-                        await context.read<WeatherCubit>().saveCurrentCity(
-                          city,
-                        );
+                        return await context
+                            .read<WeatherCubit>()
+                            .saveCurrentCity(city);
                       },
                     ),
                   ),

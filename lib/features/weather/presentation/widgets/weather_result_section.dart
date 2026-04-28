@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../cubit/weather_cubit.dart';
 import '../cubit/weather_state.dart';
 import 'weather_card.dart';
 
 class WeatherResultSection extends StatelessWidget {
-  final Future<void> Function(String city) onSave;
+  final Future<SaveCityResult> Function(String city) onSave;
 
   const WeatherResultSection({super.key, required this.onSave});
 
@@ -25,19 +26,17 @@ class WeatherResultSection extends StatelessWidget {
 
           loaded: (weather, _) {
             return SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(vertical: 12),
+              padding: EdgeInsets.symmetric(vertical: 12.h),
               child: WeatherCard(
                 weather: weather,
                 onSave: () async {
-                  await onSave(weather.cityName);
+                  final result = await onSave(weather.cityName);
 
                   if (!context.mounted) return;
 
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('${weather.cityName} saved successfully'),
-                    ),
-                  );
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text(result.message)));
                 },
               ),
             );

@@ -35,7 +35,7 @@ class WeatherRepositoryImpl implements WeatherRepository {
   }
 
   @override
-  Future<void> saveCity(String city) async {
+  Future<bool> saveCity(String city) async {
     final user = auth.currentUser;
     if (user == null) throw Exception('No logged in user');
 
@@ -47,17 +47,18 @@ class WeatherRepositoryImpl implements WeatherRepository {
         .cast<String>();
 
     final normalizedCity = city.trim();
-    if (normalizedCity.isEmpty) return;
+    if (normalizedCity.isEmpty) return false;
 
     final alreadyExists = currentCities.any(
       (c) => c.toLowerCase() == normalizedCity.toLowerCase(),
     );
 
-    if (alreadyExists) return;
+    if (alreadyExists) return false;
 
     currentCities.add(normalizedCity);
 
     await docRef.set({'savedCities': currentCities}, SetOptions(merge: true));
+    return true;
   }
 
   @override

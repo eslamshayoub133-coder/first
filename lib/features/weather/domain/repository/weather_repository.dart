@@ -5,7 +5,7 @@ abstract class WeatherRepository {
 
   Future<List<String>> getSavedCities();
 
-  Future<void> saveCity(String city);
+  Future<bool> saveCity(String city);
 
   Future<void> removeCity(String city);
 }

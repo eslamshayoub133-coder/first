@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:weather_stage_2_test/core/storege/secure_storage_service.dart';
+import 'package:weather_stage_2_test/core/theme/app_theme.dart';
 import 'theme_state.dart';
 
 @injectable
@@ -12,28 +13,28 @@ class ThemeCubit extends Cubit<ThemeState> {
 
   Future<void> loadTheme() async {
     final savedTheme = await storage.getThemeMode();
+    final savedPalette = await storage.getThemePalette();
+    final palette = AppThemePalette.values.firstWhere(
+      (item) => item.name == savedPalette,
+      orElse: () => AppThemePalette.ocean,
+    );
 
     if (savedTheme == 'light') {
-      emit(const ThemeState(themeMode: ThemeMode.light));
+      emit(ThemeState(themeMode: ThemeMode.light, palette: palette));
     } else if (savedTheme == 'dark') {
-      emit(const ThemeState(themeMode: ThemeMode.dark));
+      emit(ThemeState(themeMode: ThemeMode.dark, palette: palette));
     } else {
-      emit(const ThemeState(themeMode: ThemeMode.system));
+      emit(ThemeState(themeMode: ThemeMode.system, palette: palette));
     }
   }
 
   Future<void> setTheme(ThemeMode mode) async {
     await storage.saveThemeMode(mode.name);
-    emit(ThemeState(themeMode: mode));
+    emit(state.copyWith(themeMode: mode));
   }
 
-  Future<void> toggleTheme() async {
-    final current = state.themeMode;
-
-    if (current == ThemeMode.light) {
-      await setTheme(ThemeMode.dark);
-    } else {
-      await setTheme(ThemeMode.light);
-    }
+  Future<void> setPalette(AppThemePalette palette) async {
+    await storage.saveThemePalette(palette.name);
+    emit(state.copyWith(palette: palette));
   }
 }
